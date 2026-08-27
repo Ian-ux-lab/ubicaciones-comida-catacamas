@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Lugares Catacamas & UNAG - Restaurantes, Bares y Turismo</title>
+  <meta name="description" content="Directorio rápido con enlaces directos a Google Maps para Restaurantes, Bares y Sitios Turísticos en Catacamas y alrededores de la UNAG.">
+  <meta name="keywords" content="Catacamas, UNAG, Restaurantes Catacamas, Bares Catacamas, Cuevas de Talgua, Google Maps Catacamas">
+  <meta name="theme-color" content="#059669">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lugares Catacamas & UNAG">
+  <meta property="og:description" content="Encuentra restaurantes, bares y lugares turísticos con enlaces directos a Google Maps.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 8h1a4 4 0 0 1 0 8h-1'></path><path d='M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z'></path><line x1='6' y1='1' x2='6' y2='4'></line><line x1='10' y1='1' x2='10' y2='4'></line><line x1='14' y1='1' x2='14' y2='4'></line></svg>">
+
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="#" class="brand-logo" id="brand-logo-btn">
+        <div class="brand-badge">
+          <i data-lucide="compass"></i>
+        </div>
+        <span>Lugares <span class="brand-text-accent">Catacamas & UNAG</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button class="btn-icon" id="btn-theme-toggle" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    
+    <!-- Hero Section (Clean & Minimalist) -->
+    <section class="hero-section">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-pill">
+          <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+          <span>Catacamas, Olancho &bull; UNAG</span>
+        </div>
+        <h1 class="hero-title">
+          Descubre los mejores lugares en <span class="brand-text-accent">Catacamas</span>
+        </h1>
+        <p class="hero-subtitle">
+          Restaurantes, bares y puntos turísticos. Toca cualquier opción para abrir su ubicación exacta en <strong>Google Maps</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search & Category Filters -->
+    <section class="controls-wrapper" id="explorar">
+      <!-- Search Input -->
+      <div class="search-box-container">
+        <i data-lucide="search" class="search-icon"></i>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Buscar restaurante, bar o lugar turístico..." 
+          autocomplete="off"
+        >
+        <button class="search-clear-btn" id="search-clear-btn" aria-label="Limpiar búsqueda">
+          <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+
+      <!-- Categories Pills -->
+      <div class="categories-scroller" id="categories-container" role="tablist">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- Places Cards Grid -->
+    <section class="places-grid" id="places-grid">
+      <!-- Generado dinámicamente con JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">
+          Guía de Lugares Catacamas & UNAG
+        </p>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+          Enlaces directos a Google Maps &bull; Catacamas, Honduras
+        </p>
+      </div>
+
+      <div class="footer-badges">
+        <span class="footer-pill">
+          <i data-lucide="zap" style="width: 13px; height: 13px; color: var(--brand-secondary);"></i>
+          <span>Rápido y Ligero</span>
+        </span>
+        <span class="footer-pill">
+          <i data-lucide="map" style="width: 13px; height: 13px; color: var(--brand-primary);"></i>
+          <span>Google Maps</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

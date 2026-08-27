@@ -1,0 +1,66 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * CLI Artisan Runner para Lugares Comida UNAG
+ * Permite ejecutar comandos como `php artisan serve` y `php artisan build`
+ */
+
+$argv = $_SERVER['argv'];
+$command = $argv[1] ?? 'help';
+
+echo "\n\033[32m  ____                      _     _           _   _ _   _    _    ____ \033[0m\n";
+echo "\033[32m / ___|___  _ __ ___  _   _| | __| | __ _    | | | | \\ | |  / \\  / ___|\033[0m\n";
+echo "\033[32m| |   / _ \\| '_ ` _ \\| | | | |/ _` |/ _` |   | | | |  \\| | / _ \\| |  _ \033[0m\n";
+echo "\033[32m| |__| (_) | | | | | | |_| | | (_| | (_| |   | |_| | |\\  |/ ___ \\ |_| |\033[0m\n";
+echo "\033[32m \\____\\___/|_| |_| |_|\\__,_|_|\\__,_|\\__,_|    \\___/|_| \\_/_/   \\_\\____|\033[0m\n\n";
+
+if ($command === 'serve') {
+    // Parámetros por defecto
+    $host = '127.0.0.1';
+    $port = '8000';
+
+    // Parsear argumentos --host y --port
+    foreach (array_slice($argv, 2) as $arg) {
+        if (str_starts_with($arg, '--host=')) {
+            $host = substr($arg, 7);
+        } elseif (str_starts_with($arg, '--port=')) {
+            $port = substr($arg, 7);
+        }
+    }
+
+    // Verificar si la carpeta dist está lista; si no, compilarla
+    if (!is_dir(__DIR__ . '/dist') || !file_exists(__DIR__ . '/dist/index.html')) {
+        echo "\033[33m[INFO] Compilando assets para producción...\033[0m\n";
+        $buildCmd = shell_exec('where bun 2>nul') ? 'bun run build' : 'npm run build';
+        passthru($buildCmd);
+        echo "\n";
+    }
+
+    $displayHost = ($host === '0.0.0.0') ? 'localhost' : $host;
+    echo "\033[32m   INFO   Server running on [http://{$displayHost}:{$port}].\033[0m\n";
+    if ($host === '0.0.0.0') {
+        $localIp = gethostbyname(gethostname());
+        echo "\033[36m   INFO   Network access on [http://{$localIp}:{$port}].\033[0m\n";
+    }
+    echo "\033[90m  Press Ctrl+C to stop the server\033[0m\n\n";
+
+    // Iniciar servidor PHP integrado usando server.php como router
+    $serverCmd = sprintf('php -S %s:%s "%s/server.php"', $host, $port, __DIR__);
+    passthru($serverCmd);
+    exit(0);
+
+} elseif ($command === 'build') {
+    echo "\033[32m[INFO] Compilando proyecto con Vite...\033[0m\n";
+    $buildCmd = shell_exec('where bun 2>nul') ? 'bun run build' : 'npm run build';
+    passthru($buildCmd);
+    exit(0);
+
+} else {
+    echo "\033[33mComandos disponibles:\033[0m\n";
+    echo "  \033[32mphp artisan serve\033[0m                    Inicia el servidor local en http://127.0.0.1:8000\n";
+    echo "  \033[32mphp artisan serve --host=0.0.0.0 --port=8000\033[0m  Inicia servidor en red local (móviles/PC)\n";
+    echo "  \033[32mphp artisan build\033[0m                    Compila los assets estáticos para Vercel\n\n";
+    echo "  \033[90mPara desarrollo con recarga en vivo (HMR) también puedes usar:\033[0m \033[36mbun dev\033[0m\n\n";
+    exit(0);
+}
