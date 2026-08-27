@@ -127,7 +127,7 @@ export const PLACES = [
     distance: 'Centro de Catacamas',
     specialty: 'Parque central histórico de Catacamas.',
     mapsUrl: 'https://maps.app.goo.gl/AnKUQFKnsap8Ra4q9',
-    image: 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80',
+    image: '/images/parque-felix.webp',
     badge: '🌳 Parque Central'
   },
   {
@@ -139,7 +139,7 @@ export const PLACES = [
     distance: 'Centro de Catacamas',
     specialty: 'Histórica parroquia católica colonial.',
     mapsUrl: 'https://maps.app.goo.gl/jd9ncMLGvgXgUaqz5',
-    image: 'https://images.unsplash.com/photo-1548625361-195fe578fa61?auto=format&fit=crop&w=800&q=80',
+    image: '/images/iglesia-san-francisco.webp',
     badge: '⛪ Templo Colonial'
   },
   {
@@ -151,7 +151,7 @@ export const PLACES = [
     distance: 'Mirador de Catacamas',
     specialty: 'Mirador panorámico con escalinatas sobre el valle.',
     mapsUrl: 'https://maps.app.goo.gl/p4H8DkdSHa4tSSsd9',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+    image: '/images/cerro-la-cruz.webp',
     badge: '⛰️ Mirador Panorámico'
   },
   {
@@ -163,7 +163,7 @@ export const PLACES = [
     distance: 'A 10 km de Catacamas',
     specialty: 'Parque eco-arqueológico y cavernas milenarias.',
     mapsUrl: 'https://maps.app.goo.gl/AiSLHh9ZcNNUFqY4A',
-    image: 'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?auto=format&fit=crop&w=800&q=80',
+    image: '/images/cuevas-de-talgua.webp',
     badge: '🦇 Cavernas Arqueológicas'
   }
 ];
